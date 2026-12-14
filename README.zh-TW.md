@@ -18,13 +18,13 @@ gh skill install walkerdyan/threads-agent-skill threads-agent-skill --agent clau
 gh skill install walkerdyan/threads-agent-skill threads-agent-skill --agent codex --scope user
 ```
 
-沒有 gh 時也能直接 git clone 到尚未使用的 ~/.claude/skills/threads-agent-skill 或 ~/.agents/skills/threads-agent-skill。
+沒有 gh 時可先 git clone，再把整個 `skills/threads-agent-skill` 資料夾複製到尚未使用的 ~/.claude/skills/threads-agent-skill 或 ~/.agents/skills/threads-agent-skill。
 
 ## 第一次使用
 
 > 請用 threads-agent-skill 跑離線示範，解釋移除最高瀏覽貼文後哪個題材還是領先，再寫下一輪測試的兩個開頭。先不要發文。
 
-換成自己的帳號時，先提供讀者、題材、時區、可引用素材和禁區。沒有公開搜尋權限時，可提供去識別資料。參考[輸入格式](references/data.md)和 [examples](examples)。
+換成自己的帳號時，先提供讀者、題材、時區、可引用素材和禁區。沒有公開搜尋權限時，可提供去識別資料。參考[輸入格式](skills/threads-agent-skill/references/data.md)和 [examples](skills/threads-agent-skill/examples)。
 
 1. **找題材**　分開看近期與熱門樣本。比較不同提問者、討論天數及現有解法。搜尋結果無法代表全站流量。
 2. **排九篇**　三個主題輪流在不同星期發文。第一輪固定格式和時間，不同文章使用不同案例。
@@ -34,11 +34,11 @@ gh skill install walkerdyan/threads-agent-skill threads-agent-skill --agent code
 
 ## 讓排程實際執行
 
-**持續經營模式**可一次核准指定帳號、素材、禁區、時段和上限。排程器會呼叫 Codex 或 Claude Code，自行選題、撰文、複查、排程、發文和蒐集數據，下一篇參考已滿七天的結果。免逐篇核准。模型呼叫可能計費，需保持電腦和排程器運作。詳見[授權設定與停止方式](references/autopilot.md)。安裝不會自行啟用。
+**持續經營模式**可一次核准指定帳號、素材、禁區、時段和上限。排程器會呼叫 Codex 或 Claude Code，自行選題、撰文、複查、排程、發文和蒐集數據，下一篇參考已滿七天的結果。免逐篇核准。模型呼叫可能計費，需保持電腦和排程器運作。詳見[授權設定與停止方式](skills/threads-agent-skill/references/autopilot.md)。安裝不會自行啟用。
 
 **逐批模式**適合想先看過全文再讓系統代發的使用者。以下步驟介紹此模式。
 
-先讀[操作與復原指南](references/operations.md)。自己取得 Meta Threads 使用者授權，在可信任的執行環境設定 THREADS_ACCESS_TOKEN，再以 whoami 核對 THREADS_ACCOUNT_ID。不要將憑證貼給 AI。公開搜尋、發布與成效各有權限要求，這個專案沒有內建共用 OAuth 服務。
+先讀[操作與復原指南](skills/threads-agent-skill/references/operations.md)。自己取得 Meta Threads 使用者授權，在可信任的執行環境設定 THREADS_ACCESS_TOKEN，再以 whoami 核對 THREADS_ACCOUNT_ID。不要將憑證貼給 AI。公開搜尋、發布與成效各有權限要求，這個專案沒有內建共用 OAuth 服務。
 
 在 Skill 目錄內使用 `node scripts/cli.mjs` 加上下列動作。
 
