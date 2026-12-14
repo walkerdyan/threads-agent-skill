@@ -5,6 +5,10 @@ description: Assess demand for a Threads topic, compare recent trends and outlie
 
 # Select a defensible angle
 
+Capture opposing evidence and who benefits from each option. Distinguish useful disagreement from hostile attention. Never infer recommendation weights from controversy.
+
+Discussion levels: L0 factual, L1 personal stance, L2 genuine trade-off, L3 evidence-backed challenge. Hostility is out of scope at every level.
+
 Start with the target reader, subject and relevant language. Use supplied material or authorized public sources with links, query dates and collection method. Never assume access to a live market. If the user asks only about fit, give a conditional assessment from their idea without requiring a dataset.
 
 - **Fit** — identify the reader's problem, what the author can substantiate, whether a short text can stand alone and what a reader can add. Return test, change angle or evidence missing, plus one specific first-line hypothesis.

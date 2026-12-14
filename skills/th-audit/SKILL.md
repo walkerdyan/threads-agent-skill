@@ -5,6 +5,10 @@ description: Review a Threads profile, map author voice from samples, analyze ex
 
 # Review an account or plan its next trial
 
+For discussion trials use `node scripts/audit.mjs discussion FILE.json views` (or replies). Use one account per file. Pre-register pairs of different original posts before measuring. Each row needs unique string id, topic, reply boolean, views7d or replies7d (null if missing), level, pair ID string, arm a or b, and slot (matched local weekday, time and zone). Unpaired baselines omit pair. Keep format and tag fixed. Match topic within each pair and use the same control and variant levels throughout. Only recommend nextTest for replication. Compare substantive replies separately and stop if negativity or corrections increase. Never automatically intensify or change publication authority.
+
+Discussion levels: L0 factual, L1 personal stance, L2 genuine trade-off, L3 evidence-backed challenge. Hostility is out of scope at every level.
+
 Choose only the requested job. Keep audience, language, time zone and objective explicit.
 
 - **Profile** — inspect supplied bio, pinned content and recent posts. Check if a stranger can identify the reader, the repeatable benefit, a credible example and a next action. Provide one revised bio within the requested limit. No invented credentials.

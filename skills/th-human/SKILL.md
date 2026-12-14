@@ -5,6 +5,10 @@ description: Edit an existing Threads draft to sound like its author. Use for st
 
 # Edit only what needs changing
 
+Preserve a defensible stance. Flag contempt, status shaming and unsupported superiority. Replace put-downs with specific constraints or evidence while preserving the author’s meaning.
+
+Discussion levels: L0 factual, L1 personal stance, L2 genuine trade-off, L3 evidence-backed challenge. Hostility is out of scope at every level.
+
 Start with the supplied draft. If it is missing, ask for it. Respect the requested span, tone, line breaks and phrases to keep. Use up to five author-approved samples in the same language if available. Never infer a persona from a stranger’s viral post.
 
 1. Use `node scripts/human.mjs BEFORE.txt - VOICE.json` or omit both optional arguments. VOICE.json accepts {"keep":["先講喔"],"samples":["先講喔，這是我自己的做法。"]}. Inspect the five checks for stock phrases, hidden controls, repeated openings, punctuation runs and style relative to author examples. With no examples, voice fit is unknown. Phrase coverage is partial. Use editorial judgment in every language. The checker cannot determine authorship.

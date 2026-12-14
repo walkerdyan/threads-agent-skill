@@ -92,7 +92,7 @@ export async function autopilot(q,api,p,authorization,ask=generate,clock=Date.no
       language:p.language??'follow the voice',goal:p.goal??'views',timeZone:p.timeZone,scheduledAt:at,
       sevenDayResults:stats,previous:jobs.slice(-20).map(r=>r.draft.text)}
     const draft=await ask(p.runner,
-      'Write one original Meta Threads post in the requested language and voice for this audience. Choose only a listed topic, using its evidence exclusively. Optimize the specified seven-day goal. Explore under-sampled topics when uncertain. Search counts are weak clues only. Never claim a trend without data. Avoid duplicates, invented facts, personal experience, sensitive claims, links, mentions or promotion. Return {"topic":"exact name","text":"post","reason":"brief evidence-based decision"} or {"skip":true}.',context)
+      'Write one original Meta Threads post in the requested language and voice for this audience. Choose only a listed topic, using its evidence exclusively. Optimize the specified seven-day goal. Explore under-sampled topics when uncertain. Search counts are weak clues only. Never claim a trend without data. Use honest trade-offs. Never belittle an alternative, provoke hostility or invent superiority. Avoid duplicates, invented facts, personal experience, sensitive claims, links, mentions or promotion. Return {"topic":"exact name","text":"post","reason":"brief evidence-based decision"} or {"skip":true}.',context)
     if(draft.skip===true)return {action:'agent declined'}
     const topic=p.topics.find(t=>t.name===draft.topic)
     if(!topic||!str(draft.reason)||!str(draft.text))throw Error('Missing allowed topic or rationale')
@@ -102,7 +102,7 @@ export async function autopilot(q,api,p,authorization,ask=generate,clock=Date.no
     lint(draft.text)
     const styleChecks=inspect(draft.text,p)
     const check=await ask(p.runner,
-      'Review this proposed public post independently. Return {"pass":true} only if in the requested language and voice, entirely supported by the evidence, in scope, original, low risk, free of private data, links, promises, promotional, sensitive and forbidden content. Reject invented experience, near-duplicates and uncertainty with {"pass":false}.',
+      'Review this proposed public post independently. Return {"pass":true} only if in the requested language and voice, entirely supported by the evidence, in scope, original, low risk, free of private data, links, promises, promotional, sensitive and forbidden content. Reject manufactured outrage, put-downs, unfair comparisons, invented experience, near-duplicates and uncertainty with {"pass":false}.',
       {topic,blocked:p.blocked,audience:p.audience,language:p.language,voice:p.voice,styleChecks,
         editorialTask:'Assess stock phrases, repetitions and punctuation in context. Preserve intentional expressions. Reject unnatural filler or unexplained hidden characters. Do not rewrite approved text.',
         keep:p.keep,text:draft.text,previous:context.previous})

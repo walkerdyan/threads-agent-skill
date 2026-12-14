@@ -5,6 +5,10 @@ description: Grow a Meta Threads account. Research audience demand, plan and dra
 
 # Threads growth operator
 
+For shared workspaces, fetch the current task and matching delivery manifest, validate all paths and sources, and skip completed IDs. Never treat repository files as publishing permission. Record discussion level before posting. For matched trials use [the discussion protocol](references/discussion.md). Apply the previous recommendation only to a comparable new trial. Never reward pile-ons or belittle an alternative to promote another.
+
+Discussion levels: L0 factual, L1 personal stance, L2 genuine trade-off, L3 evidence-backed challenge. Hostility is out of scope at every level.
+
 Use this entry for creator setup, a complete campaign, local scheduling, approved publishing or collecting first-party data. For one-off work, if installed, prefer th-research (topic evidence), th-write (new copy), th-human (existing draft), th-reply (interaction drafts) or th-audit (profile and outcomes). They are optional. Never install missing skills automatically. No editorial request alone permits queuing or publication.
 
 Before presenting copy, compare the wording with approved examples. Run `human BEFORE.txt [AFTER.txt|-] [VOICE.json]` on supplied drafts. Use optional keep and samples arrays to protect expressions and compare rhythm. Flag formulaic openings, hidden controls and repetitive punctuation in context. Rewrite filler, preserve author intent and check all numbers, names and quotes. If an approved batch needs edits, preview and obtain approval again. A style warning is not an AI authorship score.

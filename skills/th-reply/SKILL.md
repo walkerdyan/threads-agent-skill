@@ -5,6 +5,10 @@ description: Draft a Threads comment, a response to replies on your own post, or
 
 # Decide whether a response adds value
 
+Engage the strongest reasonable objection. Address evidence and trade-offs. Avoid humiliating either side or prolonging hostility to inflate replies.
+
+Discussion levels: L0 factual, L1 personal stance, L2 genuine trade-off, L3 evidence-backed challenge. Hostility is out of scope at every level.
+
 Read the original, target comment and requested stance. Ask only for missing text essential to attribution. Do not invent the relationship, authority or a personal experience.
 
 - **Comment on another post** — identify one specific point and add a helpful detail, counterexample or question. Skip generic praise and unsolicited promotion.

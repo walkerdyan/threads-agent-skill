@@ -5,6 +5,10 @@ description: Draft a Threads post, series, opening line or adaptation of supplie
 
 # Write for a reader who has never met the author
 
+Build discussion around a real trade-off. Apply the requested level without insults, false dilemmas, unsupported rankings or putting down one option to praise another. Compare the same task, explain who benefits and include a counterexample when it matters.
+
+Discussion levels: L0 factual, L1 personal stance, L2 genuine trade-off, L3 evidence-backed challenge. Hostility is out of scope at every level.
+
 Use the audience, a supported claim or scene, the author's language and the requested format. If evidence is absent, use an honest question or a clearly labeled hypothetical. Do not turn a possibility into a result.
 
 - **Post** — start with a recognizable situation. Supply a concrete detail or step and end where the value is delivered. Ask a question only if the answer would genuinely help.
