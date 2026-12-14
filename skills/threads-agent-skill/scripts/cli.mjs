@@ -7,10 +7,12 @@ import {resolve,join} from 'node:path'
 import {homedir} from 'node:os'
 import {writeFileSync} from 'node:fs'
 import {buildPolicy,demo} from './creator.mjs'
+import {inspect,compareDrafts} from './human.mjs'
 const read=file=>JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
 async function run(){
   if(!cmd||['help','--help','-h'].includes(cmd))return {
     offline:['demo [PROFILE]','init NEW_PROFILE','schedule PROFILE NEW_POLICY [YYYY-MM-DD]','policy FILE','preview FILE','discover FILE','plan A B C','review FILE [views|replies]','compare FILE [minimumGain]','lint FILE'],
+    editorial:['human BEFORE.txt [AFTER.txt|-] [VOICE.json]'],
     modelOnly:['rehearse POLICY (uses model credits, no Meta requests)'],
     read:['whoami','search TERM...','status','report HASH [views|replies]','collect'],
     operating:['approve FILE HASH','tick','cycle','auto FILE HASH','pause','resume','cancel JOB','reconcile JOB MEDIA_ID'],
@@ -23,6 +25,10 @@ async function run(){
     return {file,slots:result.slots?.length,published:false,authorized:false,next:cmd==='init'?'Customize the profile':'Preview the policy and obtain explicit approval'}
   }
   const api=()=>meta(process.env.THREADS_ACCESS_TOKEN)
+  if(cmd==='human'){
+    const before=readFileSync(args[0],'utf8'),options=args[2]?read(args[2]):{}
+    return args[1]&&args[1]!=='-'?compareDrafts(before,readFileSync(args[1],'utf8'),options):inspect(before,options)
+  }
   if(cmd==='rehearse'){
     const {rehearse}=await import('./rehearse.mjs')
     return rehearse(read(args[0]))

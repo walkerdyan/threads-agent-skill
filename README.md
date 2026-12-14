@@ -2,11 +2,41 @@
 
 A Meta Threads skill for creators using **Claude Code or Codex**. Bring your own subject, audience, language and local schedule. Plan original text posts, publish within limits you choose, then use seven-day views or replies to decide what to try next.
 
-**v0.2.0 · Public beta** · [Creator setup](skills/threads-agent-skill/references/creator.md) · [Autopilot](skills/threads-agent-skill/references/autopilot.md)
+**v0.3.0 · Public beta** · [Creator setup](skills/threads-agent-skill/references/creator.md) · [Autopilot](skills/threads-agent-skill/references/autopilot.md)
 
 [繁體中文](README.zh-TW.md) · [Live setup & recovery](skills/threads-agent-skill/references/operations.md) · [Input formats](skills/threads-agent-skill/references/data.md) · MIT
 
-## Install
+## Choose a skill by task
+
+Each directory installs independently. The first five work offline. Only the main skill handles account operations. It includes voice checks even when installed alone.
+
+| Skill | Task |
+| --- | --- |
+| [th-research](skills/th-research/SKILL.md) | Find demand in supplied samples, analyze trends, outliers and audience fit |
+| [th-write](skills/th-write/SKILL.md) | Write posts, chains, hooks or adaptations |
+| [th-human](skills/th-human/SKILL.md) | Edit existing copy in the creator’s voice and compare facts across drafts |
+| [th-reply](skills/th-reply/SKILL.md) | Draft comments, replies or quote posts |
+| [th-audit](skills/th-audit/SKILL.md) | Review profile, positioning and results, then plan the next experiment |
+| [threads-agent-skill](skills/threads-agent-skill/SKILL.md) | Connect, search, preview, schedule and publish within approvals, track results and run autopilot |
+
+For editing alone, choose one command. Substitute any skill name above for `th-human`.
+
+```sh
+gh skill install walkerdyan/threads-agent-skill th-human --agent codex --scope user
+gh skill install walkerdyan/threads-agent-skill th-human --agent claude-code --scope user
+```
+
+After starting a new session, try `$th-human` in Codex or `/th-human` in Claude Code followed by “Keep ‘Quick heads-up’ and the number. Edit this draft for clarity. Quick heads-up, it is worth noting that only 3 seats remain.”
+
+The agent rewrites the draft. The script flags differences for review. It cannot identify AI authorship or predict reach. Try this inside `skills/th-human`
+
+```sh
+node scripts/human.mjs examples/before.txt examples/after.txt examples/voice.json
+```
+
+For the full set, extract the [six-skill ZIP](https://github.com/walkerdyan/threads-agent-skill/releases/download/v0.3.0/threads-skills-v0.3.0.zip). Copy the six sibling directories into `.agents/skills/` (Codex) or `.claude/skills/` (Claude Code) under your home directory. Back up any existing names first and restart your session.
+
+## Install the main skill
 
 Use Node.js 24+ and a recent GitHub CLI with `gh skill`. No npm packages, model API key or Meta account are needed for offline analysis. Choose your host and start a new session after installing.
 
@@ -74,4 +104,4 @@ The CLI keeps approved posts and measurements in a local SQLite file outside the
 
 ### Development
 
-No build step. Run `node --test` from the skill directory on Node 24+. The entry point is [SKILL.md](skills/threads-agent-skill/SKILL.md). [Growth calculations](skills/threads-agent-skill/scripts/growth.mjs), [Meta transport](skills/threads-agent-skill/scripts/meta.mjs) and [queue](skills/threads-agent-skill/scripts/queue.mjs) can be tested independently. Do not submit real tokens, private comments or account exports in issues or pull requests.
+No build step. From the repository root on Node 24+, run `node tools/sync.mjs --check` and `node --test`. After editing a shared source listed in `tools/sync.mjs`, run `node tools/sync.mjs` to refresh standalone copies. The entry point is [SKILL.md](skills/threads-agent-skill/SKILL.md). [Growth calculations](skills/threads-agent-skill/scripts/growth.mjs), [Meta transport](skills/threads-agent-skill/scripts/meta.mjs) and [queue](skills/threads-agent-skill/scripts/queue.mjs) can be tested independently. Do not submit real tokens, private comments or account exports in issues or pull requests.

@@ -18,7 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: node tools/sync.mjs --check
+        working-directory: .
       - run: node --test
+        working-directory: .
       - run: node scripts/cli.mjs demo
       - run: node scripts/cli.mjs demo examples/photography.json
       - run: node scripts/cli.mjs preview examples/batch.json

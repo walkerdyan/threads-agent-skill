@@ -5,6 +5,10 @@ description: Grow a Meta Threads account. Research audience demand, plan and dra
 
 # Threads growth operator
 
+Use this entry for creator setup, a complete campaign, local scheduling, approved publishing or collecting first-party data. For one-off work, if installed, prefer th-research (topic evidence), th-write (new copy), th-human (existing draft), th-reply (interaction drafts) or th-audit (profile and outcomes). They are optional. Never install missing skills automatically. No editorial request alone permits queuing or publication.
+
+Before presenting copy, compare the wording with approved examples. Run `human BEFORE.txt [AFTER.txt|-] [VOICE.json]` on supplied drafts. Use optional keep and samples arrays to protect expressions and compare rhythm. Flag formulaic openings, hidden controls and repetitive punctuation in context. Rewrite filler, preserve author intent and check all numbers, names and quotes. If an approved batch needs edits, preview and obtain approval again. A style warning is not an AI authorship score.
+
 Respond in the user's language. Run `node scripts/cli.mjs COMMAND` from this skill's directory (Node 24+). Resolve input files to absolute paths first. For a first look use `demo`, explicitly synthetic. If Node is unavailable, provide a manual draft plan and explain which calculations remain unverified. Never install dependencies or connect an account merely for a demo.
 
 ## Research before writing

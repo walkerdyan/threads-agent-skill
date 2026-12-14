@@ -6,6 +6,7 @@ import {join} from 'node:path'
 import {id,identity,search,lint} from './meta.mjs'
 import {preview} from './queue.mjs'
 import {review} from './growth.mjs'
+import {inspect} from './human.mjs'
 import {validateLocale} from './locale.mjs'
 
 const hour=3600000
@@ -13,6 +14,7 @@ const hash=p=>createHash('sha256').update(JSON.stringify(p)).digest('hex')
 const str=x=>typeof x==='string'&&x.trim().length>0
 export function policyPreview(p){
   id(p.account)
+  if(p.keep!==undefined||p.samples!==undefined)inspect('check',p)
   if(['language','timeZone','goal','onSearchDenied'].some(k=>k in p))validateLocale(p)
   if(!['codex','claude'].includes(p.runner)||!str(p.voice)||!str(p.audience)||
     !Array.isArray(p.topics)||!p.topics.length||p.topics.length>9||
@@ -86,7 +88,7 @@ export async function autopilot(q,api,p,authorization,ask=generate,clock=Date.no
       r.sent>=instant-90*24*hour&&p.topics.some(t=>t.name===r.draft.topic))
     const cohort=recent.map(r=>q.report(r.batch).posts.find(post=>post.id===String(r.job)))
     const stats=review(cohort,p.goal)
-    const context={audience:p.audience,voice:p.voice,topics:p.topics,blocked:p.blocked,market,research,
+    const context={audience:p.audience,voice:p.voice,keep:p.keep,samples:p.samples?.slice(0,5),topics:p.topics,blocked:p.blocked,market,research,
       language:p.language??'follow the voice',goal:p.goal??'views',timeZone:p.timeZone,scheduledAt:at,
       sevenDayResults:stats,previous:jobs.slice(-20).map(r=>r.draft.text)}
     const draft=await ask(p.runner,
@@ -98,9 +100,12 @@ export async function autopilot(q,api,p,authorization,ask=generate,clock=Date.no
     if(/@|#|https?:|www\.|\w+\.[a-z]{2,}\b/i.test(normalized)||
       p.blocked.some(b=>normalized.includes(b.normalize('NFKC').toLowerCase())))throw Error('Blocked content')
     lint(draft.text)
+    const styleChecks=inspect(draft.text,p)
     const check=await ask(p.runner,
       'Review this proposed public post independently. Return {"pass":true} only if in the requested language and voice, entirely supported by the evidence, in scope, original, low risk, free of private data, links, promises, promotional, sensitive and forbidden content. Reject invented experience, near-duplicates and uncertainty with {"pass":false}.',
-      {topic,blocked:p.blocked,audience:p.audience,language:p.language,voice:p.voice,text:draft.text,previous:context.previous})
+      {topic,blocked:p.blocked,audience:p.audience,language:p.language,voice:p.voice,styleChecks,
+        editorialTask:'Assess stock phrases, repetitions and punctuation in context. Preserve intentional expressions. Reject unnatural filler or unexplained hidden characters. Do not rewrite approved text.',
+        keep:p.keep,text:draft.text,previous:context.previous})
     if(check.pass!==true)return {action:'review rejected'}
     if(q.status().paused||Date.parse(at)<=clock()||hash(p)!==authorization)return {action:'authorization window closed'}
     const batch={account:p.account,posts:[{topic:topic.name,text:draft.text,at,

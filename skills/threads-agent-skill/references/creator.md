@@ -34,6 +34,7 @@ Edit the profile after init and before generating a schedule. Copy [a Spanish ex
 | goal | views for exposure or replies for conversation. Use comparable seven-day posts. Both measures count events, not unique people. |
 | topics | 1–9 distinct names with a search keyword and cleared, verifiable evidence per topic. Avoid private details. Change the policy when evidence expires. |
 | runner / blocked | codex or claude, and literal phrases to exclude. Filtering complements manual review. |
+| keep / samples (optional) | Arrays of signature expressions and cleared writing samples. Up to five samples go to the writing model. Leave out private material. Style observations are supplied to the existing second-pass reviewer. |
 | search / onSearchDenied | Start with search false. If enabled, choose stop or own-data. For keyword search HTTP 403 code 10 only, own-data continues with approved sources and local observations. Other errors skip the attempt. |
 | maxPosts | Maximum planning attempts, 1–31. Rejections and errors consume attempts. No auto-renewal. |
 

@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { createHash } from 'node:crypto'
 import { id,identity,insights,lint } from './meta.mjs'
 import { review } from './growth.mjs'
+import { inspect } from './human.mjs'
 
 const hour=3600000
 const digest=row=>createHash('sha256').update(JSON.stringify(row)).digest('hex')
@@ -25,7 +26,7 @@ export function preview(batch){
     return {topic:p.topic,source:p.source,text:p.text,at:new Date(at).toISOString(),tag:p.tag??null}
   })
   const payload={account:batch.account,posts}
-  return {...payload,approval:digest(payload)}
+  return {...payload,approval:digest(payload),styleChecks:posts.map(p=>inspect(p.text))}
 }
 
 export function queue(file,account,clock=Date.now){

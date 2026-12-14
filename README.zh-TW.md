@@ -1,10 +1,40 @@
 # threads-agent-skill
 
-**v0.2.0 公開測試版** · [創作者設定](skills/threads-agent-skill/references/creator.md)
+**v0.3.0 公開測試版** · [創作者設定](skills/threads-agent-skill/references/creator.md)
 
 任何領域的創作者都能以自己的語言、讀者和時區，讓 Claude Code 和 Codex 找出讀者反覆問的問題、排出三週內容，並依發文七天後的成效決定下一輪要測什麼。離線版不需要 Threads 帳號。
 
-## 安裝
+## 按任務選一個 Skill
+
+六個入口都能單獨安裝。前五個只做離線工作。只有主 Skill 能操作 Threads 帳號，單裝主 Skill 也能執行文風檢查。
+
+| Skill | 適用任務 |
+| --- | --- |
+| [th-research](skills/th-research/SKILL.md) | 從提供的討論樣本找需求，拆解熱門貼文、趨勢和受眾適配度 |
+| [th-write](skills/th-write/SKILL.md) | 寫單篇、串文、改開頭或轉寫長文 |
+| [th-human](skills/th-human/SKILL.md) | 保留口頭禪與事實，修掉套話、檢查改稿差異 |
+| [th-reply](skills/th-reply/SKILL.md) | 撰寫留言、回覆和引用貼文草稿 |
+| [th-audit](skills/th-audit/SKILL.md) | 檢視定位、簡介、成效，規劃下一輪實驗 |
+| [threads-agent-skill](skills/threads-agent-skill/SKILL.md) | 連線搜尋、預覽、核准後排程與發文、追蹤成效及自動經營 |
+
+只需要改稿時，依使用的工具選一行。安裝其他專業 Skill 時替換 `th-human` 即可。
+
+```sh
+gh skill install walkerdyan/threads-agent-skill th-human --agent codex --scope user
+gh skill install walkerdyan/threads-agent-skill th-human --agent claude-code --scope user
+```
+
+重開工作階段後，在 Codex 輸入 `$th-human` 或 Claude Code 輸入 `/th-human`，接著寫「保留『先講喔』跟名額，幫我改得自然點。原稿是『先講喔，值得注意的是，這個班只剩 3 個位子。』」
+
+Agent 負責改寫。腳本標示需要複查的地方，無法判定作者是否為 AI，也不預測流量。可在 `skills/th-human` 內試跑
+
+```sh
+node scripts/human.mjs examples/before.txt examples/after.txt examples/voice.json
+```
+
+一次安裝全部時，解壓縮 [六件組](https://github.com/walkerdyan/threads-agent-skill/releases/download/v0.3.0/threads-skills-v0.3.0.zip)，將六個資料夾並排放進使用者家目錄下的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。先備份同名目錄，再重開工作階段。
+
+## 安裝主 Skill
 
 需要 Node.js 24 以上，以及支援 gh skill 的 GitHub CLI。選擇你的工具，安裝後另開一個工作階段。
 
