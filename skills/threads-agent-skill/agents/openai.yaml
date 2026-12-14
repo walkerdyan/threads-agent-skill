@@ -1,4 +1,4 @@
 interface:
   display_name: "Threads Agent"
-  short_description: "Research Threads topics and improve reach with measured trials"
+  short_description: "Plan Threads posts in your language and learn from results"
   default_prompt: "Use $threads-agent-skill to identify topics for my Threads account and plan a measured publishing trial."

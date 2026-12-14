@@ -165,17 +165,17 @@ export function queue(file,account,clock=Date.now){
     }
     return {errors}
   }
-  function report(batch){
+  function report(batch,goal='views'){
     if(!batch)throw Error('Specify batch hash from status')
     const posts=jobs().filter(r=>r.batch===batch).map(r=>{
       const snapshots=rows('SELECT * FROM observations WHERE job=?',r.job).map(s=>({age:s.age,recorded:s.recorded,...JSON.parse(s.metrics)}))
       return {id:String(r.job),topic:JSON.parse(r.draft).topic,media:r.media,state:r.state,snapshots,
-        views7d:snapshots.find(s=>s.age===168)?.views??null}
+        views7d:snapshots.find(s=>s.age===168)?.views??null,replies7d:snapshots.find(s=>s.age===168)?.replies??null}
     })
     if(!posts.length)throw Error('Unknown batch')
     const audience=rows('SELECT day,followers FROM audience WHERE account=? ORDER BY day DESC LIMIT 8',account).reverse()
     const net=audience.length>=2?audience.at(-1).followers-audience[0].followers:null
-    return {account,batch,posts,audience,netFollowersDuringShownDates:net,...review(posts)}
+    return {account,batch,posts,audience,netFollowersDuringShownDates:net,...review(posts,goal)}
   }
   return {approve,cancel,tick,reconcile,collect,report,close:()=>db.close(),
     reserve(policy,slot,max){

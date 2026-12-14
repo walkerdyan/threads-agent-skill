@@ -1,6 +1,8 @@
 # threads-agent-skill
 
-A Meta Threads growth skill for **Claude Code and Codex**. Find recurring questions, publish a reviewed series of original posts, and use seven-day results to choose what to test next.
+A Meta Threads skill for creators using **Claude Code or Codex**. Bring your own subject, audience, language and local schedule. Plan original text posts, publish within limits you choose, then use seven-day views or replies to decide what to try next.
+
+**v0.2.0 · Public beta** · [Creator setup](skills/threads-agent-skill/references/creator.md) · [Autopilot](skills/threads-agent-skill/references/autopilot.md)
 
 [繁體中文](README.zh-TW.md) · [Live setup & recovery](skills/threads-agent-skill/references/operations.md) · [Input formats](skills/threads-agent-skill/references/data.md) · MIT
 
@@ -26,19 +28,30 @@ Without GitHub CLI, clone this repository and copy the entire `skills/threads-ag
 
 > Use threads-agent-skill to run the offline demo. Show which topic keeps its lead after removing the largest post. Draft a follow-up tag experiment. Do not publish.
 
-The synthetic example favors **Student projects**. In a real session give the agent a niche, time zone, audience and material you can substantiate. It will look for unmet demand, explain sampling limits and propose three topics rotated across three weekdays. The first trial explores topics. Subsequent paired trials change one setting at a time. Its decisions are heuristics, not forecasts.
+The offline cooking example favors **Pantry ideas** for views. The Spanish photography example favors **Color** for replies. Both use synthetic data. In a real session give the agent a niche, time zone, audience and material you can substantiate. It will look for unmet demand, explain sampling limits and propose three topics rotated across three weekdays. The first trial explores topics. Subsequent paired trials change one setting at a time. Its decisions are heuristics, not forecasts.
 
 Run inside `skills/threads-agent-skill` or the installed skill directory:
 
 ```sh
 node scripts/cli.mjs demo
 node scripts/cli.mjs discover examples/market.json
-node scripts/cli.mjs plan Tools Debugging News
+node scripts/cli.mjs demo examples/photography.json
+node scripts/cli.mjs plan Portraits Landscapes Lighting
 node scripts/cli.mjs review examples/results.json
 node scripts/cli.mjs compare examples/pairs.json
 node scripts/cli.mjs preview examples/batch.json
 node --test
 ```
+
+## Make it yours
+
+Ask your agent:
+
+> I teach watercolor to beginners in Brazil. Write in Brazilian Portuguese. My main goal is replies. Make a three-week plan for Monday, Wednesday and Friday at 19:00 in America/Sao_Paulo. Use only my notes. Show me the first draft before connecting an account.
+
+Use `init` to create a private profile, then `schedule` to resolve dates and local UTC offsets. The optional `rehearse` command calls your own model CLI to draft and review without contacting Threads or storing a job. It may consume model credits. [Step-by-step setup](skills/threads-agent-skill/references/creator.md).
+
+**No public search permission?** Leave search off. With search on, you can explicitly allow fallback on a keyword permission denial. The agent labels this limitation and uses only approved sources and local results. No geographic market is assumed.
 
 ## How much runs automatically?
 

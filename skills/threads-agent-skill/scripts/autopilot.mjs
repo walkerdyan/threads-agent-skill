@@ -6,12 +6,14 @@ import {join} from 'node:path'
 import {id,identity,search,lint} from './meta.mjs'
 import {preview} from './queue.mjs'
 import {review} from './growth.mjs'
+import {validateLocale} from './locale.mjs'
 
 const hour=3600000
 const hash=p=>createHash('sha256').update(JSON.stringify(p)).digest('hex')
 const str=x=>typeof x==='string'&&x.trim().length>0
 export function policyPreview(p){
   id(p.account)
+  if(['language','timeZone','goal','onSearchDenied'].some(k=>k in p))validateLocale(p)
   if(!['codex','claude'].includes(p.runner)||!str(p.voice)||!str(p.audience)||
     !Array.isArray(p.topics)||!p.topics.length||p.topics.length>9||
     p.topics.some(t=>!str(t.name)||!str(t.evidence)||!str(t.keyword))||
@@ -51,7 +53,7 @@ export function generate(runner,instruction,data){
 // Search signals are computed locally. No text from external posts goes into generation.
 export function summarize(results){
   return results.map(({q,search_type,since,until,samples})=>{
-    const questions=samples.filter(s=>/[?？]|怎麼|如何|請問|求助/.test(s.text||''))
+    const questions=samples.filter(s=>/[?？¿؟፧]|怎麼|如何|請問|求助/.test(s.text||''))
     const authors=new Set(questions.map(s=>s.username).filter(Boolean))
     return {q,search_type,since,until,sampled:samples.length,questionAuthors:authors.size}
   })
@@ -69,15 +71,26 @@ export async function autopilot(q,api,p,authorization,ask=generate,clock=Date.no
   if(jobs.some(r=>Math.abs(r.due-Date.parse(at))<24*hour))return {action:'slot occupied'}
   if(!q.reserve(authorization,at,p.maxPosts))return {action:'slot already evaluated or limit reached'}
   try{
-    const market=p.search?summarize((await search(api,p.topics.map(t=>t.keyword),instant)).result):[]
+    let market=[],research='disabled'
+    if(p.search){
+      try{
+        const {result}=await search(api,p.topics.map(t=>t.keyword),instant)
+        market=summarize(result)
+        research='sample only; public coverage unverified'
+      }catch(e){
+        if(p.onSearchDenied!=='own-data'||e.httpStatus!==403||e.code!==10)throw e
+        research='search denied; own observations and approved sources only'
+      }
+    }
     const recent=jobs.filter(r=>r.state==='sent'&&r.sent<=instant-168*hour&&
       r.sent>=instant-90*24*hour&&p.topics.some(t=>t.name===r.draft.topic))
     const cohort=recent.map(r=>q.report(r.batch).posts.find(post=>post.id===String(r.job)))
-    const stats=review(cohort)
-    const context={audience:p.audience,voice:p.voice,topics:p.topics,blocked:p.blocked,market,
+    const stats=review(cohort,p.goal)
+    const context={audience:p.audience,voice:p.voice,topics:p.topics,blocked:p.blocked,market,research,
+      language:p.language??'follow the voice',goal:p.goal??'views',timeZone:p.timeZone,scheduledAt:at,
       sevenDayResults:stats,previous:jobs.slice(-20).map(r=>r.draft.text)}
     const draft=await ask(p.runner,
-      'Plan one original Meta Threads text post. Choose only a listed topic, using its evidence exclusively. Prefer stable seven-day views. Explore under-sampled topics when uncertain. Search counts are weak clues only. Avoid duplicates, invented facts, personal experience, sensitive claims, links, mentions or promotion. Return {"topic":"exact name","text":"post","reason":"brief evidence-based decision"} or {"skip":true}.',context)
+      'Write one original Meta Threads post in the requested language and voice for this audience. Choose only a listed topic, using its evidence exclusively. Optimize the specified seven-day goal. Explore under-sampled topics when uncertain. Search counts are weak clues only. Never claim a trend without data. Avoid duplicates, invented facts, personal experience, sensitive claims, links, mentions or promotion. Return {"topic":"exact name","text":"post","reason":"brief evidence-based decision"} or {"skip":true}.',context)
     if(draft.skip===true)return {action:'agent declined'}
     const topic=p.topics.find(t=>t.name===draft.topic)
     if(!topic||!str(draft.reason)||!str(draft.text))throw Error('Missing allowed topic or rationale')
@@ -86,14 +99,14 @@ export async function autopilot(q,api,p,authorization,ask=generate,clock=Date.no
       p.blocked.some(b=>normalized.includes(b.normalize('NFKC').toLowerCase())))throw Error('Blocked content')
     lint(draft.text)
     const check=await ask(p.runner,
-      'Review this proposed public post independently. Return {"pass":true} only if entirely supported by the evidence, in scope, original, low risk, free of private data, links, promises, promotional, sensitive and forbidden content. Reject invented experience, near-duplicates and uncertainty with {"pass":false}.',
-      {topic,blocked:p.blocked,audience:p.audience,text:draft.text,previous:context.previous})
+      'Review this proposed public post independently. Return {"pass":true} only if in the requested language and voice, entirely supported by the evidence, in scope, original, low risk, free of private data, links, promises, promotional, sensitive and forbidden content. Reject invented experience, near-duplicates and uncertainty with {"pass":false}.',
+      {topic,blocked:p.blocked,audience:p.audience,language:p.language,voice:p.voice,text:draft.text,previous:context.previous})
     if(check.pass!==true)return {action:'review rejected'}
     if(q.status().paused||Date.parse(at)<=clock()||hash(p)!==authorization)return {action:'authorization window closed'}
     const batch={account:p.account,posts:[{topic:topic.name,text:draft.text,at,
-      source:'Autopilot '+authorization+' | '+topic.evidence+' | '+draft.reason}]}
+      source:'Autopilot '+authorization+' | '+stats.metric+' | '+research+' | '+topic.evidence+' | '+draft.reason}]}
     const approved=q.approve(batch,preview(batch).approval)
-    return {action:'scheduled',at,topic:topic.name,reason:draft.reason,...approved}
+    return {action:'scheduled',at,topic:topic.name,reason:draft.reason,research,metric:stats.metric,...approved}
   }catch(error){
     return {action:'slot skipped',error:error.message}
   }

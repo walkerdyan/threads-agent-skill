@@ -1,0 +1,40 @@
+{
+  "account": "123456789",
+  "runner": "codex",
+  "language": "en-GB",
+  "timeZone": "Europe/London",
+  "audience": "People cooking for one in a small kitchen",
+  "voice": "Warm, concise, practical. One concrete example and an optional question.",
+  "goal": "views",
+  "search": false,
+  "onSearchDenied": "stop",
+  "blocked": [
+    "sponsored",
+    "giveaway"
+  ],
+  "weekdays": [
+    "Tue",
+    "Thu",
+    "Sat"
+  ],
+  "time": "18:30",
+  "weeks": 3,
+  "maxPosts": 9,
+  "topics": [
+    {
+      "name": "Kitchen tools",
+      "keyword": "small kitchen",
+      "evidence": "A wide mixing bowl can double as a salad serving dish."
+    },
+    {
+      "name": "Pantry ideas",
+      "keyword": "pantry cooking",
+      "evidence": "Use canned chickpeas in a salad or mash them with lemon juice and olive oil for a spread."
+    },
+    {
+      "name": "Less washing up",
+      "keyword": "one bowl",
+      "evidence": "Mix dressing in the serving bowl before tossing the salad."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "account": "123456789",
+  "runner": "claude",
+  "language": "es-MX",
+  "timeZone": "America/Mexico_City",
+  "audience": "Personas que empiezan a hacer fotos con el teléfono",
+  "voice": "Español mexicano, cercano, sin inventar experiencias personales.",
+  "goal": "replies",
+  "search": false,
+  "onSearchDenied": "stop",
+  "blocked": [
+    "sorteo"
+  ],
+  "weekdays": [
+    "Mon",
+    "Wed",
+    "Fri"
+  ],
+  "time": "19:15",
+  "weeks": 3,
+  "maxPosts": 9,
+  "topics": [
+    {
+      "name": "Luz",
+      "keyword": "luz natural",
+      "evidence": "Comparar el mismo objeto junto a una ventana y al fondo de la habitación."
+    },
+    {
+      "name": "Composición",
+      "keyword": "encuadre",
+      "evidence": "Cambiar la altura del teléfono modifica el punto de vista."
+    },
+    {
+      "name": "Color",
+      "keyword": "foto en blanco y negro",
+      "evidence": "Comparar dos versiones de la misma fotografía, una en color y otra en blanco y negro."
+    }
+  ]
+}

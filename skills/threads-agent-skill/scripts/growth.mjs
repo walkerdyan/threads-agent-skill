@@ -43,14 +43,16 @@ export function plan(topics) {
   }))
 }
 
-export function review(rows) {
+export function review(rows,goal='views') {
+  if(!['views','replies'].includes(goal))throw Error('Unknown metric')
+  const metric=goal+'7d'
   const ids=new Set()
   for (const r of rows) {
-    if (!r.id || ids.has(r.id) || !r.topic || (r.views7d!=null && !valid(r.views7d))) throw Error('Check post IDs, topics and seven-day views')
+    if (!r.id || ids.has(r.id) || !r.topic || (r[metric]!=null && !valid(r[metric]))) throw Error('Check post IDs, topics and seven-day '+goal)
     ids.add(r.id)
   }
   const results=group(rows.filter(r=>!r.reply),'topic').map(([topic,items])=>{
-    const views=items.map(r=>r.views7d).filter(valid)
+    const views=items.map(r=>r[metric]).filter(valid)
     const total=views.reduce((s,n)=>s+n,0)
     const peak=Math.max(0,...views)
     const trimmed=views.slice()
@@ -61,7 +63,7 @@ export function review(rows) {
   const [best,next]=results
   const eligible=results.length>=2 && results.every(r=>r.n>=3 && !r.missing)
   const stable=eligible && best.median>next.median && results.slice(1).every(r=>best.withoutPeak>r.withoutPeak)
-  return {results,priority:stable?best.topic:null,
+  return {metric,results,priority:stable?best.topic:null,
     next:stable?'pair test one relevant tag vs none':eligible?'repeat topic rotation':'collect complete seven-day observations'}
 }
 

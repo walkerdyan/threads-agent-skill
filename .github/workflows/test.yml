@@ -20,4 +20,5 @@ jobs:
           node-version: 24
       - run: node --test
       - run: node scripts/cli.mjs demo
+      - run: node scripts/cli.mjs demo examples/photography.json
       - run: node scripts/cli.mjs preview examples/batch.json

@@ -15,7 +15,7 @@ export function meta(token, transport=fetch) {
     } catch {throw Error('Threads transport or response failure')}
     if (!response.ok || body.error) {
       const code=Number(body.error?.code)||response.status
-      throw Error('Threads HTTP '+response.status+' / code '+code+' (check authorization, fields and limits)')
+      throw Object.assign(Error('Threads HTTP '+response.status+' / code '+code+' (check authorization, fields and limits)'),{httpStatus:response.status,code})
     }
     return body
   }

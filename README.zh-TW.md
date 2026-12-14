@@ -1,6 +1,8 @@
 # threads-agent-skill
 
-讓 Claude Code 和 Codex 找出讀者反覆問的問題、排出三週內容，並依發文七天後的成效決定下一輪要測什麼。離線版不需要 Threads 帳號。
+**v0.2.0 公開測試版** · [創作者設定](skills/threads-agent-skill/references/creator.md)
+
+任何領域的創作者都能以自己的語言、讀者和時區，讓 Claude Code 和 Codex 找出讀者反覆問的問題、排出三週內容，並依發文七天後的成效決定下一輪要測什麼。離線版不需要 Threads 帳號。
 
 ## 安裝
 
@@ -31,6 +33,22 @@ gh skill install walkerdyan/threads-agent-skill threads-agent-skill --agent code
 3. **發布**　先看完整預覽，核准指定帳號、文案和時間後才能加入佇列。請用一篇測試文驗證。只有執行中的排程器能代發。可隨時暫停後續作業。
 4. **讀成效**　分開記發布後 24 小時和 7 天的瀏覽。瀏覽是次數，不能代替獨立觀眾人數。同期追蹤變化只屬於帳號。
 5. **調整策略**　挑出移除最高篇後仍穩定的主題，先測有無相關主題標籤。至少三對、七日中位數增加兩成且至少贏三分之二才優先複測。這是試點門檻，沒有保證觸及。
+
+## 自訂題材、語言和時區
+
+> 我教初學者水彩，讀者在巴西。請用巴西葡萄牙文撰稿，目標是增加回覆。以聖保羅時間週一、三、五晚間七點排三週，只用我的教學筆記，先給我看草稿，不發文。
+
+在安裝目錄用下列指令建立設定檔。請將檔案放到專案外，編輯第一個檔案後再執行後兩行。
+
+```sh
+node scripts/cli.mjs init NEW_PROFILE.json
+node scripts/cli.mjs schedule NEW_PROFILE.json NEW_POLICY.json
+node scripts/cli.mjs policy NEW_POLICY.json
+```
+
+language 是貼文語言，timeZone 使用如 America/Sao_Paulo 的時區名稱。goal 可選 views 或 replies。預設不搜尋，若已開啟搜尋，可設定 onSearchDenied 為 own-data，讓指定的搜尋權限不足錯誤改用自己的資料。預設 stop 會跳過該次。
+
+想用自己的模型試跑，可在確認額度後執行 `node scripts/cli.mjs rehearse NEW_POLICY.json`。最多呼叫兩次模型，僅生成與審核草稿，不接觸 Threads，也不建立正式排程。
 
 ## 讓排程實際執行
 
