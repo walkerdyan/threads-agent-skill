@@ -1,0 +1,58 @@
+# threads-agent-skill
+
+讓 Claude Code 和 Codex 找出讀者反覆問的問題、排出三週內容，並依發文七天後的成效決定下一輪要測什麼。離線版不需要 Threads 帳號。
+
+## 安裝
+
+需要 Node.js 24 以上，以及支援 gh skill 的 GitHub CLI。選擇你的工具，安裝後另開一個工作階段。
+
+**Claude Code**
+
+```sh
+gh skill install walkerdyan/threads-agent-skill threads-agent-skill --agent claude-code --scope user
+```
+
+**Codex**
+
+```sh
+gh skill install walkerdyan/threads-agent-skill threads-agent-skill --agent codex --scope user
+```
+
+沒有 gh 時也能直接 git clone 到尚未使用的 ~/.claude/skills/threads-agent-skill 或 ~/.agents/skills/threads-agent-skill。
+
+## 第一次使用
+
+> 請用 threads-agent-skill 跑離線示範，解釋移除最高瀏覽貼文後哪個題材還是領先，再寫下一輪測試的兩個開頭。先不要發文。
+
+換成自己的帳號時，先提供讀者、題材、時區、可引用素材和禁區。沒有公開搜尋權限時，可提供去識別資料。參考[輸入格式](references/data.md)和 [examples](examples)。
+
+1. **找題材**　分開看近期與熱門樣本。比較不同提問者、討論天數及現有解法。搜尋結果無法代表全站流量。
+2. **排九篇**　三個主題輪流在不同星期發文。第一輪固定格式和時間，不同文章使用不同案例。
+3. **發布**　先看完整預覽，核准指定帳號、文案和時間後才能加入佇列。請用一篇測試文驗證。只有執行中的排程器能代發。可隨時暫停後續作業。
+4. **讀成效**　分開記發布後 24 小時和 7 天的瀏覽。瀏覽是次數，不能代替獨立觀眾人數。同期追蹤變化只屬於帳號。
+5. **調整策略**　挑出移除最高篇後仍穩定的主題，先測有無相關主題標籤。至少三對、七日中位數增加兩成且至少贏三分之二才優先複測。這是試點門檻，沒有保證觸及。
+
+## 讓排程實際執行
+
+**持續經營模式**可一次核准指定帳號、素材、禁區、時段和上限。排程器會呼叫 Codex 或 Claude Code，自行選題、撰文、複查、排程、發文和蒐集數據，下一篇參考已滿七天的結果。免逐篇核准。模型呼叫可能計費，需保持電腦和排程器運作。詳見[授權設定與停止方式](references/autopilot.md)。安裝不會自行啟用。
+
+**逐批模式**適合想先看過全文再讓系統代發的使用者。以下步驟介紹此模式。
+
+先讀[操作與復原指南](references/operations.md)。自己取得 Meta Threads 使用者授權，在可信任的執行環境設定 THREADS_ACCESS_TOKEN，再以 whoami 核對 THREADS_ACCOUNT_ID。不要將憑證貼給 AI。公開搜尋、發布與成效各有權限要求，這個專案沒有內建共用 OAuth 服務。
+
+在 Skill 目錄內使用 `node scripts/cli.mjs` 加上下列動作。
+
+| 動作 | 用途 |
+| --- | --- |
+| demo | 用模擬資料跑分析 |
+| search 關鍵字 | 查近期及熱門樣本，未取得公開搜尋核准時可能只有自己的文章 |
+| preview 檔案 | 以 examples/batch.json 的結構預覽整批，時間顯示為 UTC |
+| approve 檔案 雜湊值 | 只在本人同意後排入該批次。已運行的排程器將按時發布 |
+| status / pause / resume | 查看、停止或恢復這個帳號的後續發布 |
+| cancel 編號 | 取消尚未送出的單篇 |
+| cycle | 執行一次到期發布與成效蒐集 |
+| report 批次雜湊值 | 查看實際數據與下輪建議 |
+
+在持續開機的環境使用 `node scripts/watch.mjs`，每十分鐘執行一次。Ctrl+C 結束。錯過一小時的發文時段會過期，錯過快照不補填。已送出的請求無法靠暫停撤回。不確定是否已發布時，先對帳。建立新一輪策略需要 Agent 再次執行，新批次需要另行核准。
+
+本版本已做離線與模擬 API 測試。未以真實帳號驗證發布、平台審核或流量成長。

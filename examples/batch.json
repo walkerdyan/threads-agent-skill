@@ -1,0 +1,12 @@
+{
+  "account": "123456789",
+  "posts": [
+    {
+      "topic": "Debugging",
+      "source": "Sample editorial checklist, replace before approval",
+      "text": "Codex 說修好了，你怎麼驗證？先寫一個在舊版會失敗的測試。修正後再跑一次，保留它當回歸測試。你最容易漏掉什麼情境？",
+      "at": "2030-01-01T21:00:00+08:00",
+      "tag": "程式設計"
+    }
+  ]
+}

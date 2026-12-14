@@ -1,0 +1,47 @@
+[
+  {
+    "id": "demo-0",
+    "topic": "Tools",
+    "views7d": 120
+  },
+  {
+    "id": "demo-1",
+    "topic": "Debugging",
+    "views7d": 380
+  },
+  {
+    "id": "demo-2",
+    "topic": "News",
+    "views7d": 100
+  },
+  {
+    "id": "demo-3",
+    "topic": "Debugging",
+    "views7d": 400
+  },
+  {
+    "id": "demo-4",
+    "topic": "News",
+    "views7d": 70
+  },
+  {
+    "id": "demo-5",
+    "topic": "Tools",
+    "views7d": 160
+  },
+  {
+    "id": "demo-6",
+    "topic": "News",
+    "views7d": 40
+  },
+  {
+    "id": "demo-7",
+    "topic": "Tools",
+    "views7d": 180
+  },
+  {
+    "id": "demo-8",
+    "topic": "Debugging",
+    "views7d": 350
+  }
+]
